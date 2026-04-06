@@ -1,0 +1,127 @@
+﻿@model BudgetWise.Models.Category
+@using Microsoft.AspNetCore.Identity
+@using BudgetWise.Areas.Identity.Data
+@using Syncfusion.EJ2.DropDowns
+@{
+    ViewData["PageTitle"] = Model.CategoryId == 0 ? "Create a new category" : "Edit category";
+    var emojiFieldSettings = new AutoCompleteFieldSettings
+            {
+                Value = "htmlCode",
+                Text = "name"
+            };
+
+    // Custom item template to display the emoji with its name and category
+    var itemTemplateHtml = "<div style='display: flex; align-items: center;'><span style='font-size: 1.5em; margin-right: 10px; min-width: 1.5em; text-align: center;'>${htmlCode}</span><span>${name}</span><span class='text-muted ms-2'>(${category})</span></div>";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+        <div class="widget p-4 p-md-5 mb-4" style="background-color:#212b36; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); border-radius: 0.75rem;">
+            <h3 class="text-center mb-4">@ViewData["PageTitle"]</h3>
+            <form asp-action="AddOrEdit" asp-controller="Category" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="UserId" name="UserId" value="@Model.UserId" />
+                <input type="hidden" asp-for="CategoryId" name="CategoryId" value="@Model.CategoryId" />
+                
+                <div class="mb-4">
+                    <label class="form-label mb-2">Transaction Type</label>
+                    <div class='e-btn-group custom-rbt-group'>
+                        <input type="radio" id="radioleft" name="Type" value="Expense" checked="@(Model.Type == "Expense")" />
+                        <label class="e-btn" for="radioleft">Expense</label>
+                        <input type="radio" id="radiomiddle" name="Type" value="Income" checked="@(Model.Type == "Income")" />
+                        <label class="e-btn" for="radiomiddle">Income</label>
+                    </div>
+                    <span asp-validation-for="Type" class="text-danger fs-6"></span>
+                </div>
+
+                <div class="mb-4">
+                    <ejs-textbox id="title" placeholder="Title" ejs-for="Title" floatLabelType="Always"></ejs-textbox>
+                    <span asp-validation-for="Title" class="text-danger fs-6"></span>
+                </div>
+
+                <div class="mb-4">
+                    <ejs-autocomplete id="icon" placeholder="Icon" ejs-for="Icon" floatLabelType="Always" fields="emojiFieldSettings" itemTemplate="@Html.Raw(itemTemplateHtml)" allowFiltering="true"></ejs-autocomplete>
+                    <span asp-validation-for="Icon" class="text-danger fs-6"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <ejs-button id="submit" type="submit" cssClass="e-success flex-grow-1 me-2" style="padding: 10px 0;">
+                        <e-content-template>Submit</e-content-template>
+                    </ejs-button>
+                    <ejs-button id="cancel" type="button" cssClass="e-secondary flex-grow-1 ms-2" style="padding: 10px 0;" onclick="window.location.href='@Url.Action("Index", "Category")'">
+                        <e-content-template>Cancel</e-content-template>
+                    </ejs-button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var autoCompleteObj = document.getElementById('icon').ej2_instances[0];
+
+        // Fetch and bind data to ejs-autocomplete
+        fetch('/api/EmojiApi/flattened')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Fetched data:', data); // Log the fetched data
+
+                // Add a filterText property for combined search
+                data.forEach(emoji => {
+                    // Make sure emoji.htmlCode is just the emoji character (not text description)
+                    if (emoji.htmlCode && emoji.htmlCode.includes(" ")) {
+                        // If htmlCode has spaces, extract just the emoji part
+                        const parts = emoji.htmlCode.split(" ");
+                        emoji.htmlCode = parts[0]; // Keep only the emoji character
+                    }
+                    emoji.filterText = `${emoji.htmlCode} ${emoji.name} ${emoji.category} ${emoji.group}`;
+                });
+
+                autoCompleteObj.dataSource = data;
+                autoCompleteObj.dataBind();
+                console.log('Data bound to ejs-autocomplete:', autoCompleteObj.dataSource);
+            })
+            .catch(error => {
+                console.error('Error fetching Emoji Data:', error);
+                alert('There was an error loading emojis. Please try refreshing the page.');
+            });
+
+        // Custom filtering event
+        autoCompleteObj.filtering = function (e) {
+            var query = new ej.data.Query()
+                .where('filterText', 'contains', e.text, true);
+
+            e.updateData(autoCompleteObj.dataSource, query);
+        };
+
+        // Set the actual emoji in the textbox on select
+        autoCompleteObj.select = function (e) {
+            // Set the autocomplete text property to just the emoji character
+            // Make sure we only get the actual emoji character without any text description
+            console.log('Selected item:', e.itemData);
+            
+            // If htmlCode contains the emoji, use it directly
+            if (e.itemData.htmlCode && e.itemData.htmlCode.length <= 8) {
+                autoCompleteObj.text = e.itemData.htmlCode;
+                console.log('Set emoji to:', e.itemData.htmlCode);
+            } else {
+                // Try to extract just the emoji part if it's a compound string
+                const emojiMatch = e.itemData.htmlCode.match(/^([^\s]+)/);
+                if (emojiMatch && emojiMatch[1]) {
+                    autoCompleteObj.text = emojiMatch[1];
+                    console.log('Extracted emoji:', emojiMatch[1]);
+                } else {
+                    autoCompleteObj.text = e.itemData.htmlCode;
+                    console.log('Using full value:', e.itemData.htmlCode);
+                }
+            }
+        };
+    });
+</script>

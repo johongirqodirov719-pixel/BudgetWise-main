@@ -1,0 +1,183 @@
+@{
+    ViewData["PageTitle"] = "About";
+    ViewData["PageActionText"] = null;
+    ViewData["PageActionUrl"] = null;
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="widget p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <img src="~/logo.png" alt="BudgetWise Logo" class="img-fluid mb-3" style="max-width: 120px;">
+                    <h2 class="fw-bold">Welcome to BudgetWise</h2>
+                    <p class="lead text-muted">Your Smart Personal Finance Tracker</p>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">What is BudgetWise?</h4>
+                    <p>BudgetWise is a modern, intuitive financial management application that helps you understand and control your personal finances. Built with ASP.NET Core and powered by Azure SQL Database, BudgetWise provides real-time insights into your spending habits, savings rate, and financial health through beautiful visualizations and comprehensive budget tracking.</p>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">Key Features</h4>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-chart-line fs-3 text-success me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Advanced Dashboard</h5>
+                                    <p>Interactive tabbed dashboard with daily, monthly, and yearly budget insights. Track your financial metrics with beautiful Highcharts visualizations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-calculator fs-3 text-primary me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Budget Insights</h5>
+                                    <p>Monitor your daily, monthly, and yearly budgets with detailed metrics including average spending, savings rate, and balance tracking.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-tags fs-3 text-warning me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Smart Categories</h5>
+                                    <p>Create custom spending categories with emoji icons. Track expenses by category and see your top spending areas at a glance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-receipt fs-3 text-info me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Transaction Management</h5>
+                                    <p>Easily add, edit, and categorize transactions. View recent activity and search through your financial history with powerful filtering.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-piggy-bank fs-3 text-danger me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Savings Tracking</h5>
+                                    <p>Monitor your savings rate and get insights on whether you're saving enough. Visual indicators help you stay on track with your financial goals.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i class="fa-solid fa-file-export fs-3 text-secondary me-3"></i>
+                                </div>
+                                <div>
+                                    <h5>Export Reports</h5>
+                                    <p>Export your financial data and reports for external analysis or record-keeping. Keep your financial records organized and accessible.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">Dashboard Features</h4>
+                    <p>Our redesigned dashboard provides comprehensive financial insights through four main sections:</p>
+                    <ul class="list-unstyled ms-4">
+                        <li class="mb-3">
+                            <i class="fa-solid fa-chart-pie text-success me-2"></i> 
+                            <strong>Overview Tab</strong> - Summary metrics, expense breakdown pie chart, and top spending categories with visual progress bars
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa-solid fa-calculator text-primary me-2"></i> 
+                            <strong>Budget Insights Tab</strong> - Daily, monthly, and yearly budget breakdowns with average spending calculations and savings rate analysis
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa-solid fa-chart-line text-warning me-2"></i> 
+                            <strong>Trends Tab</strong> - Income vs expenses trend lines, monthly comparisons, and balance tracking over time
+                        </li>
+                        <li class="mb-3">
+                            <i class="fa-solid fa-list text-info me-2"></i> 
+                            <strong>Recent Activity Tab</strong> - Latest transactions with category icons, amounts, and quick access to transaction history
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">How to Get Started</h4>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item bg-transparent border-0 ps-0">
+                            <strong>Create an Account</strong> - Register with your email to secure your financial data
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 ps-0">
+                            <strong>Set Up Categories</strong> - Create income and expense categories with emoji icons
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 ps-0">
+                            <strong>Add Transactions</strong> - Record your daily income and expenses
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 ps-0">
+                            <strong>Monitor Your Dashboard</strong> - Track your financial health with real-time insights
+                        </li>
+                        <li class="list-group-item bg-transparent border-0 ps-0">
+                            <strong>Analyze Trends</strong> - Use the data to make informed financial decisions
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="mb-5">
+                    <h4 class="mb-3">Technology Stack</h4>
+                    <p>BudgetWise is built with modern, reliable technologies:</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-unstyled ms-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> ASP.NET Core 8.0</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Entity Framework Core</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Azure SQL Database</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> ASP.NET Core Identity</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-unstyled ms-4">
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Highcharts.js</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Bootstrap 5</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Font Awesome Icons</li>
+                                <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Responsive Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h4 class="mb-3">Demo Mode</h4>
+                    <p>Want to explore BudgetWise before creating an account? Check out our demo dashboard with sample data to see all features in action. The demo provides a full preview of the dashboard, categories, transactions, and reporting capabilities.</p>
+                    <div class="text-center my-3">
+                        <a href="/DemoDashboard" class="btn btn-primary">
+                            <i class="fa-solid fa-play me-2"></i> Try Demo Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5">
+                    <p class="mb-3">BudgetWise is an open-source project. View the source code, report issues, or contribute on GitHub:</p>
+                    <a href="https://github.com/taylor-js/BudgetWise" target="_blank" class="btn btn-outline-primary me-2">
+                        <i class="fa-brands fa-github me-2"></i> GitHub Repository
+                    </a>
+                    <a href="https://github.com/taylor-js/BudgetWise/issues" target="_blank" class="btn btn-outline-secondary">
+                        <i class="fa-solid fa-bug me-2"></i> Report an Issue
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
